@@ -214,3 +214,9 @@
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
 }
+
+@media (max-width: 1279px) {
+  :global(body:has(#gifts-title)) .root {
+    bottom: calc(var(--gifts-warning-height, 100px) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+}

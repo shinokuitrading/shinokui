@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/about", key: "about" },
   { href: "/brand", key: "brand" },
   { href: "/products", key: "products" },
+  { href: "/gifts", key: "gifts" },
   { href: "/news", key: "news" },
   { href: "#contact", key: "contact" }
 ];
@@ -50,7 +51,7 @@ export function Header() {
           </div>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-6 whitespace-nowrap text-sm font-semibold">
+        <nav className="hidden xl:flex items-center gap-4 whitespace-nowrap text-sm font-semibold">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.key}
