@@ -38,6 +38,28 @@ const tiers = [
   { quantity: "15～19組", prices: [5200, 2740, 2830] },
   { quantity: "20組以上", prices: [5100, 2680, 2770] }
 ];
+type GiftFaqAnswer = string | string[] | {
+  intro: string;
+  plans: { title: string; bottles: string; audience: string }[];
+  closing: string;
+};
+
+function FaqAnswer({ answer }: { answer: GiftFaqAnswer }) {
+  if (typeof answer === "string") return <p>{answer}</p>;
+  if (Array.isArray(answer)) return <>{answer.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</>;
+  return <div className={styles.faqAnswer}>
+    <p>{answer.intro}</p>
+    <ul className={styles.faqPlans}>
+      {answer.plans.map(plan => <li key={plan.title}>
+        <h3>{plan.title}</h3>
+        <p>{plan.bottles}</p>
+        <p>{plan.audience}</p>
+      </li>)}
+    </ul>
+    <p>{answer.closing}</p>
+  </div>;
+}
+
 const money = (value: number) => value.toLocaleString("en-US");
 
 function GiftIcon({ kind = "gift" }: { kind?: "gift" | "bottle" | "people" }) {
@@ -49,7 +71,7 @@ function GiftIcon({ kind = "gift" }: { kind?: "gift" | "bottle" | "people" }) {
 export default async function GiftsPage() {
   const t = await getTranslations("gifts");
   const locale = await getLocale();
-  const faqs = t.raw("faqs") as [string, string][];
+  const faqs = t.raw("faqs") as [string, GiftFaqAnswer][];
   return <div className={styles.page} lang={locale === "ja" ? "ja" : "zh-Hant-TW"}>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "歲和｜2027 新春清酒禮盒", url: absoluteUrl("/gifts"), description: "三款新春日本酒禮盒與企業送禮方案。", inLanguage: "zh-Hant-TW" }} />
     <section className={stage.hero} aria-labelledby="gifts-title">
@@ -108,12 +130,12 @@ export default async function GiftsPage() {
     <section className={styles.enterprise} aria-labelledby="enterprise-title"><div className={`${styles.container} ${styles.section} ${styles.enterpriseGrid}`}>
       <div className={styles.enterpriseCopy}><p className={styles.eyebrow}>{t("enterpriseEyebrow")}</p><h2 id="enterprise-title">{t("enterpriseTitle")}</h2>
       <p className={styles.intro}>{t("enterpriseIntro")}</p><p className={styles.enterpriseNote}>{t("enterpriseNote")}</p><Image className={styles.enterprisePlum} src="/images/gifts/suiwa-v7/ume-branch.svg" alt="" width={185} height={185} aria-hidden="true"/></div>
-      <div className={styles.priceTable}><table className={styles.table}><caption>{t("currency")}</caption><thead><tr><th scope="col">{t("quantity")}</th>{gifts.map(g => <th scope="col" key={g.id}>{g.id} {g.name}</th>)}<th scope="col">{t("delivery")}</th></tr></thead><tbody>{tiers.map((tier, tierIndex) => <tr key={tier.quantity}><th scope="row">{t(`tiers.${tierIndex}`)}</th>{tier.prices.map((price, i) => <td key={gifts[i].id}>{money(price)}</td>)}<td className={stage.shipping}>{tierIndex === 0 ? t("shippingExtra") : t("shippingOffer")}</td></tr>)}</tbody></table>
-      <div className={styles.mobilePrices}><p className={styles.muted}>{t("currency")}</p>{tiers.map((tier, tierIndex) => <div className={styles.tier} key={tier.quantity}><h3>{t(`mobileTiers.${tierIndex}`)}</h3><dl>{tier.prices.map((price, i) => <div key={gifts[i].id}><dt>{gifts[i].id} {gifts[i].name}</dt><dd>{money(price)}</dd></div>)}</dl><p className={stage.mobileShipping}>{tierIndex === 0 ? t("shippingExtra") : t("shippingOffer")}</p></div>)}</div>
+      <div className={styles.priceTable}><table className={styles.table}><caption>{t("currency")}</caption><thead><tr><th scope="col">{t("quantity")}</th>{gifts.map(g => <th scope="col" key={g.id}>{g.id} {g.name}</th>)}<th scope="col">{t("delivery")}</th></tr></thead><tbody>{tiers.map((tier, tierIndex) => <tr key={tier.quantity}><th scope="row">{t(`tiers.${tierIndex}`)}</th>{tier.prices.map((price, i) => <td key={gifts[i].id}>{money(price)}</td>)}<td className={stage.shipping}>{tierIndex === 0 ? t("shippingExtra") : <span className={styles.freeShipping}>{t("shippingOffer")}</span>}</td></tr>)}</tbody></table>
+      <div className={styles.mobilePrices}><p className={styles.muted}>{t("currency")}</p>{tiers.map((tier, tierIndex) => <div className={styles.tier} key={tier.quantity}><h3>{t(`mobileTiers.${tierIndex}`)}</h3><dl>{tier.prices.map((price, i) => <div key={gifts[i].id}><dt>{gifts[i].id} {gifts[i].name}</dt><dd>{money(price)}</dd></div>)}</dl><p className={stage.mobileShipping}>{tierIndex === 0 ? t("shippingExtra") : <span className={styles.freeShipping}>{t("shippingOffer")}</span>}</p></div>)}</div>
       <ul className={styles.rules}>{(t.raw("rules") as string[]).map(rule => <li key={rule}>{rule}</li>)}</ul></div>
     </div></section>
 
-    <section className={`${styles.container} ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div className={styles.faqHeading}><p className={styles.eyebrow}>{t("faqEyebrow")}</p><h2 id="faq-title">{t("faqTitle")}</h2><p className={styles.muted}>{t("faqIntro")}</p></div><div className={styles.faqList}>{faqs.map(([question, answer]) => <details key={question}><summary><span className={styles.questionMark} aria-hidden="true">Q</span>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div></section>
+    <section className={`${styles.container} ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div className={styles.faqHeading}><p className={styles.eyebrow}>{t("faqEyebrow")}</p><h2 id="faq-title">{t("faqTitle")}</h2><p className={styles.muted}>{t("faqIntro")}</p></div><div className={styles.faqList}>{faqs.map(([question, answer]) => <details key={question}><summary><span className={styles.questionMark} aria-hidden="true">Q</span>{question}<span aria-hidden="true">＋</span></summary><FaqAnswer answer={answer}/></details>)}</div></section>
     <section className={`${styles.closing} ${stage.closing}`} aria-labelledby="closing-title"><div className={`${styles.closingContent} ${stage.closingLayout}`}><div className={stage.closingCopy}><p className={styles.eyebrow}>歲和 · 2027</p><h2 id="closing-title">{t("closingTitle")}</h2><p>{t("closingIntro")}</p></div><ContactPanelButton>{t("closingCta")}</ContactPanelButton><p className={styles.minorNotice}>{t("serviceNotice")}</p></div></section>
     {/* 獨立底部警語；body 為限制高度的捲動區，內容不延伸至警語背後。上線前仍需確認網頁適用的版面占比、字體面積與全程顯示要求。 */}
     <AlcoholWarning />

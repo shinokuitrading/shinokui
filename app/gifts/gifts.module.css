@@ -92,3 +92,12 @@
 .brandIntro, .storage { font-size: 15px; line-height: 1.7; color: var(--muted); margin-top: 18px; }
 .brandIntro { text-align: center; }
 .brandIntro a, .storage a { color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+
+.freeShipping { color: var(--wine); font-weight: 600; }
+.faqAnswer { margin: 0 34px 12px; line-height: 1.7; }
+.faq .faqAnswer p { margin: 0; }
+.faqPlans { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 7px; }
+.faqPlans li + li { border-top: 1px solid #dac9af80; padding-top: 7px; }
+.faqPlans h3 { color: var(--wine); font-size: 17px; font-weight: 600; line-height: 1.7; margin-bottom: 4px; }
+.faq .faqPlans p + p { margin-top: 4px; }
+@media (max-width:768px) { .faqAnswer { margin-inline: 0; } }
