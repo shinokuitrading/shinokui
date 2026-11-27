@@ -1,7 +1,9 @@
 /* A separate scrollable viewport reserves the full warning area. No shared layout changes.
    Legal review must confirm area measurement, lettering and visibility before release. */
 :global(html):has(.warning) { --gifts-warning-height: max(11dvh,calc(6.095vw + 16px)); height: 100%; overflow: hidden; }
-:global(body):has(.warning) { height: calc(100dvh - var(--gifts-warning-height)); min-height: 0; overflow-y: auto; display: block; padding-bottom: 0; scroll-padding-top: 100px; scroll-padding-bottom: 16px; }
+/* Anchor the scroll pane to the viewport: router scrollIntoView must not also
+   scroll the root document and move the sticky Header off screen. */
+:global(body):has(.warning) { position: fixed; top: 0; left: 0; width: 100%; height: calc(100dvh - var(--gifts-warning-height)); min-height: 0; overflow-y: auto; display: block; padding-bottom: 0; scroll-padding-top: 100px; scroll-padding-bottom: 16px; }
 .warning { position: fixed; z-index: 35; bottom: 0; left: 0; width: 100%; height: var(--gifts-warning-height); background: #24231f; color: white; display: flex; justify-content: space-evenly; align-items: center; gap: 2vw; padding: 8px 16px; font-size: 5.3vw; line-height: 1.15; font-weight: 500; white-space: nowrap; letter-spacing: .04em; }
 @media (max-width:1023px) {
  :global(html):has(.warning) { --gifts-warning-height: max(11dvh,calc(16.79vw + 12px)); }

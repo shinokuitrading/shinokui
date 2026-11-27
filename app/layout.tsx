@@ -6,6 +6,7 @@ import {
   organizationName,
   siteBaseUrl
 } from "@/lib/seo";
+import { WarningScrollRestoration } from "@/components/WarningScrollRestoration";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AgeGate } from "@/components/AgeGate";
@@ -36,6 +37,7 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col bg-ivory bg-ocean-lines">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ContactPanelProvider>
+            <WarningScrollRestoration />
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
