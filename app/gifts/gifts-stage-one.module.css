@@ -1,0 +1,108 @@
+/* V7 dimensions follow the supplied reference.css; imagery is never recolored. */
+.hero { position: relative; min-height: 432px; aspect-ratio: 10 / 3; isolation: isolate; overflow: hidden; background: #f8efdf; }
+.heroArtwork { position: absolute; inset: 0; display: block; }
+.heroArtwork img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.heroInner { position: relative; width: min(90%,1320px); margin: auto; padding: 33px 0 28px; }
+.heroCopy { position: relative; width: 48%; max-width: 650px; }
+.year { color: #8b2c28; font: 600 26px/1.2 var(--serif); letter-spacing: .09em; display: flex; align-items: center; gap: 18px; }
+.year::after { content: ''; width: 126px; height: 1px; background: linear-gradient(90deg,#a77a41,transparent); }
+.heroCopy h1 { display: flex; gap: 17px; align-items: center; margin: 12px 0 13px; white-space: nowrap; }
+.wordmark { width: 220px; height: auto; display: block; }
+.heroTitle { font-size: 34px; border-left: 1px solid #b98b50; padding-left: 18px; }
+.blessing { font: 600 20px/1.65 var(--serif); letter-spacing: .06em; max-width: 355px; }
+.description { font-size: 16px; line-height: 1.6; margin: 9px 0 17px; max-width: 355px; }
+.goat { position: absolute; left: 410px; top: 151px; width: 133px; height: auto; opacity: .93; }
+.actions { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.actions a, .actions button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border-radius: 7px; padding: 9px 24px; border: 1px solid #8b2c28; font-size: 16px; font-weight: 600; letter-spacing: .06em; }
+.actions a { background: linear-gradient(155deg,#a34439,#771f20); color: white; }
+.actions button { color: #8b2c28; background: #fff9efb8; }
+.heroFootnote { position: absolute; right: 16px; bottom: 6px; font-size: 12px; color: #35291f; background: #fff8ebc9; padding: 1px 6px; }
+.plans { width: min(90%,1320px); margin: auto; padding: 4px 0 24px; scroll-margin-top: 100px; }
+.plansHeading { text-align: center; }
+.plansHeading h2 { display: flex; align-items: center; justify-content: center; gap: 17px; }
+.plansHeading h2::before, .plansHeading h2::after { content: ''; height: 1px; width: 82px; background: linear-gradient(90deg,transparent,#a98248); }
+.plansHeading h2::after { transform: rotate(180deg); }
+.plansHeading p { font-size: 16px; margin: 5px 0 17px; letter-spacing: .07em; }
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; min-width: 0; border-radius: 9px; overflow: hidden; border: 1px solid #e2c9a6; background: radial-gradient(ellipse at 85% 28%,#fff 0 30%,#fff9ee 64%,#f5e9d7 100%); box-shadow: 0 3px 6px #49301a16; }
+.featured { border: 2px solid #8c2a24; }
+.cardHeader { min-height: 42px; background: linear-gradient(100deg,#f0d6ae90,#f9f1e600); padding: 2px 19px; display: flex; align-items: center; justify-content: space-between; color: #8a5a23; font-size: 16px; }
+.cardHeader i { font: italic 30px/1 Georgia,serif; margin-right: 6px; }
+.recommendation { background: #912c28; color: white; font-size: 14px; padding: 4px 14px; clip-path: polygon(0 0,100% 0,93% 100%,0 100%,7% 50%); }
+.cardStory { padding: 12px 19px 0; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.9fr); gap: 8px; min-height: 220px; flex: 1; align-items: start; }
+.cardCopy h3 { font-size: 29px; line-height: 1.28; letter-spacing: .05em; margin-bottom: 9px; }
+.bottleNames { font-size: 16px; font-weight: 600; line-height: 1.595; }
+.bottleNames span { font-weight: 400; }
+.bottleNames .wineName { display: inline; }
+.bottleNames a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.occasion { font-size: 15px; margin-top: 10px; line-height: 1.65; }
+.bottles { display: flex; gap: 3px; min-width: 0; }
+.bottlePhoto { position: relative; width: calc(50% - 1.5px); height: 205px; overflow: hidden; flex-shrink: 0; }
+.bottlePhoto img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+.unboxed img { position: absolute; width: 190%; max-width: none; left: -45%; }
+.cardFooter { padding: 13px 19px 14px; text-align: center; }
+.original { font-size: 14px; color: #4b3930; }
+.original del { margin-left: 7px; text-decoration-thickness: 1px; }
+.price { color: #8f2822; display: flex; justify-content: center; align-items: baseline; gap: 7px; margin: 3px 0 4px; white-space: nowrap; font-weight: 600; }
+.price > span { font-size: 19px; }
+.price strong { font: 700 39px/1.1 "Times New Roman",Times,"Liberation Serif",serif; letter-spacing: -.035em; }
+.price small { font-size: 18px; font-weight: 600; line-height: 1.2; margin-right: 5px; }
+.saving { display: inline-block; background: #ead3ac; border-radius: 18px; font-weight: 600; font-size: 15px; padding: 2px 17px; }
+.included { display: flex; justify-content: center; align-items: center; gap: 7px; border-top: 1px solid #dfcbaa; margin-top: 12px; padding-top: 10px; font-size: 16px; font-weight: 600; }
+.included svg { width: 22px; height: 22px; color: #9b6329; flex-shrink: 0; }
+.shipping { font-size: 14px; }
+.mobileShipping { grid-column: 1/-1; padding: 6px 12px; border-top: 1px solid #d9bd93; font-size: 14px; background: #f3e4cc; }
+.closing { min-height: 182px; background: #faf2e5 url('/images/gifts/suiwa-v7/footer-v7-wide.webp') center / cover no-repeat; display: flex; align-items: center; border-block: 1px solid #dbc4a2; }
+.closingLayout { width: min(90%,1320px); margin: auto; display: grid; grid-template-columns: 28% 1fr auto; align-items: center; gap: 6px 20px; padding: 15px 0; }
+.closingCopy { grid-column: 2; }
+.closingCopy h2 { color: #8b2c28; font-size: 30px; line-height: 1.35; margin: 6px 0; letter-spacing: 0; }
+.closingCopy p { font-size: 15px; }
+.closingLayout > button { font-size: 16px; min-height: 46px; padding: 9px 24px; }
+.closingLayout > p { grid-column: 2/-1; font-size: 12px; }
+@media (min-width:769px) and (max-width:1100px) {
+ .hero { min-height: 400px; aspect-ratio: auto; } .heroCopy { width: 53%; }
+ .heroTitle { font-size: 24px; } .wordmark { width: 180px; }
+ .goat { left: 330px; top: 157px; width: 98px; }
+ .cardCopy h3 { font-size: 25px; } .cardStory { padding-inline: 12px; }
+ .cardFooter { padding-inline: 12px; } .price strong { font-size: 32px; } .price > span { font-size: 16px; }
+ .closingCopy h2 { font-size: 25px; }
+}
+@media (max-width:768px) {
+ .hero { min-height: 640px; aspect-ratio: auto; }
+ .heroInner { padding: 24px 0 270px; }
+ .heroCopy { width: 100%; max-width: none; }
+ .year { font-size: 20px; } .year::after { width: 70px; }
+ .heroCopy h1 { gap: 10px; margin: 10px 0; }
+ .wordmark { width: 136px; } .heroTitle { font-size: 22px; padding-left: 12px; white-space: normal; }
+ .blessing { font-size: 18px; max-width: 275px; }
+ .description { font-size: 15px; max-width: 270px; margin: 7px 0 14px; }
+ .goat { left: auto; right: 0; top: 124px; width: 67px; }
+ .actions { gap: 8px; } .actions a, .actions button { min-height: 44px; padding: 9px 13px; font-size: 14px; }
+ .plans { padding: 8px 0 24px; } .plansHeading p { font-size: 14px; }
+ .plansHeading h2 { gap: 8px; } .plansHeading h2::before,.plansHeading h2::after { width: 22px; }
+ .cards { grid-template-columns: 1fr; }
+ .cardStory { min-height: 215px; padding-inline: 17px; }
+ .cardCopy h3 { font-size: 28px; } .bottleNames,.occasion { font-size: 15px; }
+ .bottlePhoto { height: 188px; }
+ .cardFooter { padding: 13px 17px 15px; } .price strong { font-size: 37px; }
+ .closing { min-height: 240px; background-position: 25% center; background-size: auto 100%; }
+ .closingLayout { display: block; padding: 16px 0 16px 17%; background: #fff6e8b3; }
+ .closingCopy h2 { font-size: 24px; } .closingLayout > button { margin-top: 12px; }
+ .closingLayout > p { margin-top: 10px; }
+}
+@media (min-width:600px) and (max-width:768px) {
+ .heroCopy { max-width: 580px; } .goat { right: 110px; width: 95px; top: 115px; }
+ .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .cards > article:last-child { grid-column: 1/-1; width: calc(50% - 8px); justify-self: center; }
+}
+.closingLayout > button { background: #8b2c28; color: #fffaf1; border: 1px solid #8b2c28; border-radius: 7px; }
+
+/* Georgia's default oldstyle numerals have no lnum/tnum substitution on macOS.
+   Only the principal amounts use a lining, tabular serif face. */
+.price strong, .original, .saving {
+ font-variant-numeric: lining-nums tabular-nums;
+ font-feature-settings: "lnum" 1, "tnum" 1;
+}
+/* Balance the featured card's extra border pixel so all price baselines align. */
+.featured .cardFooter { padding-top: 14px; padding-bottom: 13px; }
+@media (max-width:768px) { .featured .cardFooter { padding-bottom: 14px; } }

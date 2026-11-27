@@ -1,0 +1,24 @@
+.campaign { position: relative; display: grid; align-items: center; min-height: 300px; aspect-ratio: 10/3; background: #f5e9d5 url('/images/gifts/suiwa-v7/hero-v7-desktop.webp') center / cover no-repeat; overflow: hidden; border: 1px solid #e2cfaf; border-radius: 4px; color: #302a25; }
+.copy { width: 48%; padding: 22px 0 22px 7%; z-index: 1; }
+.eyebrow { font-family: serif; color: #852b28; font-size: clamp(13px,1.35vw,19px); letter-spacing: .14em; margin-bottom: 10px; }
+.heading { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.wordmark { width: clamp(95px,12vw,172px); height: auto; display: block; }
+.subtitle { border-left: 1px solid #b38b55; padding-left: 14px; font: 600 clamp(18px,2vw,30px)/1.35 serif; white-space: nowrap; }
+.description { font-size: clamp(13px,1.15vw,16px); line-height: 1.65; margin-bottom: 18px; max-width: 340px; }
+.cta { display: inline-block; background: #852b28; color: white; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 4px; }
+.cta:focus-visible { outline: 3px solid #302a25; outline-offset: 3px; }
+.sheep { width: 8%; position: absolute; top: 46%; left: 39%; height: auto; pointer-events: none; }
+.mobileArt { display: none; }
+.minor { font-size: 12px; margin-top: 8px; color: #54483d; }
+@media(max-width:800px) {
+ .campaign { display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; min-height: 0; background: #f5e9d5 url('/images/gifts/suiwa-v7/washi-v7.webp') center / 520px; }
+ .copy { width: 100%; padding: 22px 22px 16px; }
+ .heading { gap: 12px; margin-bottom: 8px; }
+ .wordmark { width: 112px; }
+ .subtitle { font-size: 21px; white-space: normal; }
+ .description { font-size: 14px; margin-bottom: 14px; }
+ .sheep { display: none; }
+ .mobileArt { display: block; width: 100%; height: auto; }
+ .eyebrow { font-size: 14px; }
+ .cta { font-size: 14px; padding: 10px 16px; }
+}

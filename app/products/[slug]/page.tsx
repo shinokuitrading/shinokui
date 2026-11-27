@@ -232,7 +232,7 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="mx-auto w-full max-w-sm">
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-oceanBrown/5">
             <Image
-              src={product.image}
+              src={encodeURI(product.image)}
               alt={locale === "zh-TW" ? seo.imageAlt : primaryName}
               fill
               sizes="(min-width: 1024px) 40vw, 90vw"

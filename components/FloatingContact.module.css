@@ -216,7 +216,7 @@
 }
 
 @media (max-width: 1279px) {
-  :global(body:has(#gifts-title)) .root {
+  :global(body:has(aside[aria-label="酒類廣告警語"])) .root {
     bottom: calc(var(--gifts-warning-height, 100px) + 16px + env(safe-area-inset-bottom, 0px));
   }
 }

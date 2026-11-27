@@ -29,7 +29,7 @@ export function ProductCard({
     >
       <div className="relative aspect-[4/3] bg-oceanBrown/5">
         <Image
-          src={product.image}
+          src={encodeURI(product.image)}
           alt={primaryName}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"

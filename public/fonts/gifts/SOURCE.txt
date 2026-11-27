@@ -1,0 +1,4 @@
+Noto Serif TC, weight 600. Google Fonts subset for the Traditional Chinese text in app/gifts/page.tsx.
+Source: https://github.com/google/fonts/tree/main/ofl/notoseriftc
+License: SIL Open Font License 1.1 (OFL.txt).
+Regenerate the subset if adding new heading characters.

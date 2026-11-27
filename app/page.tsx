@@ -1,3 +1,5 @@
+import { HomeGiftCampaign } from "@/components/HomeGiftCampaign";
+import { AlcoholWarning } from "@/components/AlcoholWarning";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
@@ -99,16 +101,8 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      <Section>
-        <div lang="zh-Hant-TW" className="border-y border-oceanBrown/20 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-3">
-            <p className="text-sm tracking-[0.18em] text-oceanBrown">2027 丁未迎春 · 歲和</p>
-            <h2 className="font-serif text-2xl">為新春準備一份有質感的祝福</h2>
-            <p className="text-base text-textMuted">探索新春禮盒內容與企業合作服務。</p>
-          </div>
-          <Link href="/gifts" className={buttonStyles({ variant: "outline", className: "shrink-0 self-start md:self-auto" })}>禮盒專區</Link>
-        </div>
-      </Section>
+      <HomeGiftCampaign />
+      <AlcoholWarning />
 
       <OceanDivider />
 

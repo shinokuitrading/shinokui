@@ -1,3 +1,5 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { AlcoholWarning } from "@/components/AlcoholWarning";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactPanelButton } from "@/components/ContactPanelProvider";
@@ -5,10 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { getProductBySlug } from "@/lib/products";
 import { absoluteUrl, createSeoMetadata } from "@/lib/seo";
 import styles from "./gifts.module.css";
+import stage from "./gifts-stage-one.module.css";
 
 export const metadata = createSeoMetadata({
   title: "春節清酒禮盒推薦｜歲和 2027 丁未迎春｜信億尉貿易",
-  description: "歲和 2027 新春清酒禮盒，精選日本酒搭配新春限定雙瓶禮盒。認識月雅雙酌、藏韻雙吟、梅香祝福三款方案與企業送禮階梯價格，洽詢節慶合作及合法實體購買管道。",
+  description: "歲和 2027 新春清酒禮盒，精選日本酒搭配新春限定雙瓶禮盒。認識月雅雙酌、藏韻雙吟、梅香祝福三款方案與企業送禮階梯價格，提供禮盒資訊與企業合作洽詢。",
   path: "/gifts",
   image: "/images/Logo.jpg",
   imageAlt: "信億尉貿易有限公司標誌"
@@ -35,76 +38,84 @@ const tiers = [
   { quantity: "15～19組", prices: [5200, 2740, 2830] },
   { quantity: "20組以上", prices: [5100, 2680, 2770] }
 ];
-const faqs = [
-  ["三款禮盒有什麼不同？", "A「月雅雙酌」搭配和の月39 生酛生原酒しずく（無盒版）與彥市純米大吟釀，新春禮盒價 NT$5,480；B「藏韻雙吟」搭配彥市純米大吟釀與純米吟釀，NT$2,880；C「梅香祝福」搭配彥市純米大吟釀與戀梅梅酒，NT$2,980。每款皆為兩瓶 720ml，附贈新春限定雙瓶禮盒。"],
-  ["是否可以自由混搭？", "可以。A、B、C 三款禮盒可自由混搭，合併計算組數，適用同一數量門檻的每組價格。"],
-  ["幾組以上有免運？", "合計 5 組以上，台灣本島單一地址免運。多地址或離島配送請另行洽詢；特殊溫控配送尚待確認。"],
-  ["是否提供企業團購優惠？", "有。1～4 組與 5～9 組的每組售價相同，5 組以上另享台灣本島單一地址免運。10～14 組、15～19 組及 20 組以上，適用本頁價格表的階梯優惠；50 組以上歡迎洽詢專案報價。"],
-  ["是否提供企業賀卡或客製服務？", "企業賀卡與客製服務可另行洽詢，實際可提供的內容與安排，請透過一般聯絡入口了解。"],
-  ["如何了解合法購買管道？", "請透過官網的一般聯絡入口，洽詢禮盒內容、企業合作服務及合法實體購買管道。本網站僅提供商品資訊與合作洽詢，不提供線上酒類訂購、預訂或付款功能，亦不透過 LINE 建立酒類訂單。未滿十八歲禁止飲酒。"]
-];
 const money = (value: number) => value.toLocaleString("en-US");
 
-function PhotoPlaceholder({ label, hero = false }: { label: string; hero?: boolean }) {
-  return <div className={`${styles.placeholder} ${hero ? styles.heroPhoto : ""}`} role="img" aria-label={`${label}，正式照片待補`}>
-    <span className={styles.photoMark} aria-hidden="true">歲和</span>
-    <span>{label}</span><small>正式照片待補</small>
-  </div>;
+function GiftIcon({ kind = "gift" }: { kind?: "gift" | "bottle" | "people" }) {
+  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    {kind === "gift" ? <><path d="M8 21h32v20H8zM5 15h38v7H5zM24 15v26"/><path d="M24 15C8 16 9 3 16 6c5 1 8 9 8 9Zm0 0C40 16 39 3 32 6c-5 1-8 9-8 9Z"/></> : kind === "bottle" ? <><path d="M16 5h7v12l5 8v16H11V25l5-8ZM16 10h7M11 29h17M34 25h9v8a4.5 4.5 0 0 1-9 0ZM38.5 38v5M34 43h9"/></> : <><circle cx="24" cy="14" r="6"/><path d="M14 39V29a10 10 0 0 1 20 0v10ZM11 18a5 5 0 1 0-1-10M37 18a5 5 0 1 1 1-10M10 23a8 8 0 0 0-7 8v5h7M38 23a8 8 0 0 1 7 8v5h-7"/></>}
+  </svg>;
 }
 
-export default function GiftsPage() {
-  return <div className={styles.page} lang="zh-Hant-TW">
+export default async function GiftsPage() {
+  const t = await getTranslations("gifts");
+  const locale = await getLocale();
+  const faqs = t.raw("faqs") as [string, string][];
+  return <div className={styles.page} lang={locale === "ja" ? "ja" : "zh-Hant-TW"}>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "歲和｜2027 新春清酒禮盒", url: absoluteUrl("/gifts"), description: "三款新春日本酒禮盒與企業送禮方案。", inLanguage: "zh-Hant-TW" }} />
-    <section className={`${styles.container} ${styles.hero}`} aria-labelledby="gifts-title">
-      <div className={styles.heroCopy}>
-        <p className={styles.eyebrow}>2027 丁未迎春 <span aria-hidden="true">✿</span></p>
-        <h1 id="gifts-title"><span className={styles.series}>歲和</span><span className="sr-only">｜2027 </span><span className={styles.heroTitle}>新春清酒禮盒</span></h1>
-        <p className={styles.subtitle}>歲序更新，願以一份細緻心意，<br className={styles.desktopBreak} />傳遞新春祝福。</p>
-        <p className={styles.muted}>精選日本酒搭配專用雙瓶禮盒，適合春節贈禮、節慶送禮與企業往來。</p>
-        <div className={styles.actions}><a className={styles.primary} href="#gift-plans">查看禮盒方案</a><ContactPanelButton>企業送禮洽詢</ContactPanelButton></div>
-        <p className={styles.minorNotice}>商品資訊展示與合作洽詢 · 未滿十八歲禁止飲酒</p>
+    <section className={stage.hero} aria-labelledby="gifts-title">
+      <picture className={stage.heroArtwork}>
+        <source media="(max-width: 599px)" srcSet="/images/gifts/suiwa-v7/hero-v7-mobile.webp" width="1080" height="1770" />
+        <source media="(max-width: 768px)" srcSet="/images/gifts/suiwa-v7/hero-v7-tablet.webp" width="1536" height="1280" />
+        {/* Art-directed composite; never add another box image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/gifts/suiwa-v7/hero-v7-desktop.webp" alt={t("heroAlt")} width="2400" height="720" fetchPriority="high" />
+      </picture>
+      <div className={stage.heroInner}>
+        <div className={stage.heroCopy}>
+          <p className={stage.year}>{t("year")}</p>
+          <h1 id="gifts-title"><span className="sr-only">歲和｜2027 </span><Image className={stage.wordmark} src="/images/gifts/suiwa-v7/suiwa-wordmark.svg" alt="" width={220} height={120} priority aria-hidden="true"/><span className={stage.heroTitle}>{t("title")}</span></h1>
+          <p className={stage.blessing}>{t("blessingFirst")}<br/>{t("blessingLast")}</p>
+          <Image className={stage.goat} src="/images/gifts/suiwa-v7/suiwa-sheep-gold.webp" alt="" width={818} height={694} aria-hidden="true" /><p className={stage.description}>{t("descriptionFirst")}<br/>{t("descriptionLast")}</p>
+          <div className={stage.actions}><a href="#gift-plans">{t("viewPlans")}</a><ContactPanelButton>{t("consult")}</ContactPanelButton></div>
+        </div>
       </div>
-      <PhotoPlaceholder label="新春雙瓶禮盒全貌" hero />
+      <p className={stage.heroFootnote}>{t("minor")}</p>
     </section>
 
     <section className={`${styles.container} ${styles.concept}`} aria-labelledby="concept-title">
-      <p className={styles.eyebrow}>一盒心意，兩份風味</p>
-      <h2 id="concept-title">一份適合春節與節慶的雅緻心意</h2>
-      <div className={styles.features}>{["嚴選日本酒搭配", "新春限定雙瓶專用禮盒", "適合企業與節慶贈禮"].map(label => <p key={label}><span aria-hidden="true">✧</span>{label}</p>)}</div>
+
+      <h2 id="concept-title">{t("conceptTitle")}</h2>
+      <div className={styles.features}>{(t.raw("features") as { title: string; body: string; icon: "bottle" | "gift" | "people" }[]).map(item => <div key={item.title}><span className={styles.icon}><GiftIcon kind={item.icon}/></span><div><h3>{item.title}</h3><p>{item.body}</p></div></div>)}</div>
+    <p className={styles.brandIntro}>{t("brandIntro")} <Link href="/brand/tsukinoi">{t("brandLink")} ›</Link></p>
     </section>
 
-    <section id="gift-plans" className={`${styles.container} ${styles.section}`} aria-labelledby="plans-title">
-      <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>歲和 · 三款心意</p><h2 id="plans-title">選一份合宜的新春祝福</h2></div><p className={styles.muted}>日本酒禮盒，為不同的心意而選。</p></div>
-      <div className={styles.cards}>{gifts.map(gift => <article key={gift.id} className={`${styles.card} ${gift.id === "B" ? styles.featured : ""}`}>
-        <div className={styles.cardHeading}><span className={styles.letter}>{gift.id}</span><h3>{gift.name}</h3>{gift.id === "B" && <span className={styles.tag}>企業贈禮之選</span>}</div>
-        <div className={styles.bottles}>{gift.bottles.map(bottle => {
-          const product = getProductBySlug(bottle.slug);
-          return product ? <Image key={bottle.slug} src={encodeURI(product.image)} alt={`${bottle.label} 720ml 正式商品照片`} width={220} height={320} sizes="(min-width: 1024px) 140px, (min-width: 768px) 220px, 36vw" /> : <PhotoPlaceholder key={bottle.slug} label={bottle.label} />;
-        })}</div>
-        {gift.id === "A" && <p className={styles.photoNote}>和の月39 照片含原單瓶盒；本方案使用無盒版。</p>}
-        <ul className={styles.bottleNames}>{gift.bottles.map(bottle => <li key={bottle.slug}><Link href={`/products/${bottle.slug}`}>{bottle.label}</Link><span>{bottle.note}</span></li>)}</ul>
-        <p className={styles.included}>附贈新春限定雙瓶禮盒</p>
-        <div className={styles.pricing}><p className={styles.original}>單瓶拆買合計 <del>NT${money(gift.total)}</del></p><p className={styles.priceLabel}>新春禮盒價</p><p className={styles.price}><span>NT$</span>{money(gift.price)}</p><p className={styles.saving}>現省 NT${money(gift.saving)}</p></div>
-        <p className={styles.occasion}>{gift.occasion}</p>
+    <section id="gift-plans" className={stage.plans} aria-labelledby="plans-title">
+      <div className={stage.plansHeading}><h2 id="plans-title">{t("plansTitle")}</h2><p>{t("plansIntro")}</p></div>
+      <div className={stage.cards}>{gifts.map(gift => <article key={gift.id} className={`${stage.card} ${gift.id === "B" ? stage.featured : ""}`}>
+        <header className={stage.cardHeader}><span><i>{gift.id}</i> {t("plan")}</span>{gift.id === "B" && <span className={stage.recommendation}>{t("recommended")}</span>}</header>
+        <div className={stage.cardStory}>
+          <div className={stage.cardCopy}>
+            <h3>{gift.name}</h3>
+            <ul className={stage.bottleNames}>{gift.bottles.map(bottle => <li key={bottle.slug}><Link href={`/products/${bottle.slug}`}>{locale === "ja" ? t(`bottles.${bottle.slug}`) : bottle.slug === "wano-tsuki-39" ? <>{bottle.label.split(" ")[0]} <span className={stage.wineName}>{bottle.label.split(" ").slice(1).join(" ")}</span></> : bottle.label}</Link>{" "}<span>{locale === "ja" && bottle.slug === "wano-tsuki-39" ? "720ml（単品箱なし）" : bottle.note}</span></li>)}</ul>
+            <p className={stage.occasion}>{t(`occasions.${gift.id}`)}</p>
+          </div>
+          <div className={stage.bottles}>{gift.bottles.map(bottle => {
+            const product = getProductBySlug(bottle.slug);
+            const unboxed = bottle.slug === "wano-tsuki-39";
+            return product ? <span key={bottle.slug} className={`${stage.bottlePhoto} ${unboxed ? stage.unboxed : ""}`}><Image src={unboxed ? "/images/gifts/wano-tsuki-39-unboxed.png" : encodeURI(product.image)} alt={`${locale === "ja" ? product.name_jp : bottle.label} 720ml${unboxed ? t("unboxed") : ""}`} width={unboxed ? 973 : 220} height={unboxed ? 1616 : 660} sizes="(min-width: 1024px) 180px, 44vw" /></span> : null;
+          })}</div>
+        </div>
+        <div className={stage.cardFooter}>
+          <p className={stage.original}>{t("original")} <del>NT${money(gift.total)}</del></p>
+          <p className={stage.price}><span>{t("price")}</span><strong><small>NT$</small>{money(gift.price)}</strong></p>
+          <p className={stage.saving}>{t("saving")}{money(gift.saving)}</p>
+          <p className={stage.included}><GiftIcon />{t("included")}</p>
+        </div>
       </article>)}</div>
+      <p className={styles.storage}>{t("storage")} {t("storageRequired")} <Link href="/products">{t("productLink")} ›</Link></p>
     </section>
 
-    <section className={styles.enterprise} aria-labelledby="enterprise-title"><div className={`${styles.container} ${styles.section}`}>
-      <p className={styles.eyebrow}>一份心意，多份祝福</p><h2 id="enterprise-title">企業與團體採購</h2>
-      <p className={styles.intro}>三款禮盒可自由混搭，合併計算數量，享有階梯式採購優惠。</p>
-      <table className={styles.table}><caption>每組新台幣售價（NT$）</caption><thead><tr><th scope="col">數量</th>{gifts.map(g => <th scope="col" key={g.id}>{g.id} {g.name}</th>)}</tr></thead><tbody>{tiers.map(tier => <tr key={tier.quantity}><th scope="row">{tier.quantity}</th>{tier.prices.map((price, i) => <td key={gifts[i].id}>{money(price)}</td>)}</tr>)}</tbody></table>
-      <div className={styles.mobilePrices}><p className={styles.muted}>每組新台幣售價（NT$）</p>{tiers.map(tier => <div className={styles.tier} key={tier.quantity}><h3>{tier.quantity}</h3><dl>{tier.prices.map((price, i) => <div key={gifts[i].id}><dt>{gifts[i].id} {gifts[i].name}</dt><dd>{money(price)}</dd></div>)}</dl></div>)}</div>
-      <ul className={styles.rules}><li>5 組以上台灣本島單一地址免運。</li><li>A、B、C 可混搭並合計數量門檻。</li><li>多地址或離島配送另行洽詢。</li><li>50 組以上歡迎洽詢專案報價。</li><li>企業賀卡及客製服務可另行洽詢。</li><li>特殊溫控配送尚待確認。</li></ul>
+    <section className={styles.enterprise} aria-labelledby="enterprise-title"><div className={`${styles.container} ${styles.section} ${styles.enterpriseGrid}`}>
+      <div className={styles.enterpriseCopy}><p className={styles.eyebrow}>{t("enterpriseEyebrow")}</p><h2 id="enterprise-title">{t("enterpriseTitle")}</h2>
+      <p className={styles.intro}>{t("enterpriseIntro")}</p><p className={styles.enterpriseNote}>{t("enterpriseNote")}</p><Image className={styles.enterprisePlum} src="/images/gifts/suiwa-v7/ume-branch.svg" alt="" width={185} height={185} aria-hidden="true"/></div>
+      <div className={styles.priceTable}><table className={styles.table}><caption>{t("currency")}</caption><thead><tr><th scope="col">{t("quantity")}</th>{gifts.map(g => <th scope="col" key={g.id}>{g.id} {g.name}</th>)}<th scope="col">{t("delivery")}</th></tr></thead><tbody>{tiers.map((tier, tierIndex) => <tr key={tier.quantity}><th scope="row">{t(`tiers.${tierIndex}`)}</th>{tier.prices.map((price, i) => <td key={gifts[i].id}>{money(price)}</td>)}<td className={stage.shipping}>{tierIndex === 0 ? t("shippingExtra") : t("shippingOffer")}</td></tr>)}</tbody></table>
+      <div className={styles.mobilePrices}><p className={styles.muted}>{t("currency")}</p>{tiers.map((tier, tierIndex) => <div className={styles.tier} key={tier.quantity}><h3>{t(`mobileTiers.${tierIndex}`)}</h3><dl>{tier.prices.map((price, i) => <div key={gifts[i].id}><dt>{gifts[i].id} {gifts[i].name}</dt><dd>{money(price)}</dd></div>)}</dl><p className={stage.mobileShipping}>{tierIndex === 0 ? t("shippingExtra") : t("shippingOffer")}</p></div>)}</div>
+      <ul className={styles.rules}>{(t.raw("rules") as string[]).map(rule => <li key={rule}>{rule}</li>)}</ul></div>
     </div></section>
 
-    <section className={`${styles.container} ${styles.section}`} aria-labelledby="details-title"><p className={styles.eyebrow}>禮盒裡的細節</p><h2 id="details-title">讓心意，好好安放</h2><div className={styles.detailGrid}>
-      {[{title:"雙瓶專用包裝",photo:"禮盒開盒與雙瓶配置",body:"以專用雙瓶禮盒，承載兩款精選酒品。"},{title:"日式典雅的設計",photo:"禮盒側面與設計近拍",body:"在細節之間，傳遞安靜而雅緻的節慶心意。"},{title:"精選酒款與節慶祝福",photo:"禮盒包裝細節",body:"為企業往來與親友相聚，準備一份新春祝福。"}].map(item => <article key={item.title}><PhotoPlaceholder label={item.photo}/><h3>{item.title}</h3><p className={styles.muted}>{item.body}</p></article>)}
-    </div></section>
-
-    <section className={`${styles.container} ${styles.inquiry}`} aria-labelledby="inquiry-title"><div><p className={styles.eyebrow}>與信億尉聊聊</p><h2 id="inquiry-title">禮盒與企業送禮洽詢</h2><p className={styles.intro}>歡迎了解禮盒內容、企業合作服務及合法實體購買管道。</p><p className={styles.muted}>本頁僅提供商品資訊與合作洽詢，不提供線上酒類訂購、預訂或付款服務。</p></div><ContactPanelButton>一般聯絡與合作洽詢</ContactPanelButton></section>
-
-    <section className={`${styles.container} ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><p className={styles.eyebrow}>關於這份心意</p><h2 id="faq-title">常見問題</h2><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div></section>
-    <section className={styles.closing} aria-labelledby="closing-title"><p className={styles.eyebrow}>歲和 · 2027</p><h2 id="closing-title">為新春準備一份有質感的祝福。</h2><p>歡迎洽詢禮盒內容、節慶送禮與企業合作服務。</p><ContactPanelButton>聯絡信億尉貿易</ContactPanelButton><p className={styles.minorNotice}>未滿十八歲禁止飲酒</p></section>
-    <aside className={styles.warning} aria-label="酒類廣告警語"><span>禁止酒駕</span><span>飲酒過量，有害健康</span></aside>
+    <section className={`${styles.container} ${styles.section} ${styles.faq}`} aria-labelledby="faq-title"><div className={styles.faqHeading}><p className={styles.eyebrow}>{t("faqEyebrow")}</p><h2 id="faq-title">{t("faqTitle")}</h2><p className={styles.muted}>{t("faqIntro")}</p></div><div className={styles.faqList}>{faqs.map(([question, answer]) => <details key={question}><summary><span className={styles.questionMark} aria-hidden="true">Q</span>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>)}</div></section>
+    <section className={`${styles.closing} ${stage.closing}`} aria-labelledby="closing-title"><div className={`${styles.closingContent} ${stage.closingLayout}`}><div className={stage.closingCopy}><p className={styles.eyebrow}>歲和 · 2027</p><h2 id="closing-title">{t("closingTitle")}</h2><p>{t("closingIntro")}</p></div><ContactPanelButton>{t("closingCta")}</ContactPanelButton><p className={styles.minorNotice}>{t("serviceNotice")}</p></div></section>
+    {/* 獨立底部警語；body 為限制高度的捲動區，內容不延伸至警語背後。上線前仍需確認網頁適用的版面占比、字體面積與全程顯示要求。 */}
+    <AlcoholWarning />
   </div>;
 }
