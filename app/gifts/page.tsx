@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlcoholWarning } from "@/components/AlcoholWarning";
 import Image from "next/image";
@@ -9,13 +10,36 @@ import { absoluteUrl, createSeoMetadata } from "@/lib/seo";
 import styles from "./gifts.module.css";
 import stage from "./gifts-stage-one.module.css";
 
-export const metadata = createSeoMetadata({
-  title: "春節清酒禮盒推薦｜歲和 2027 丁未迎春｜信億尉貿易",
-  description: "歲和 2027 新春清酒禮盒，精選日本酒搭配新春限定雙瓶禮盒。認識月雅雙酌、藏韻雙吟、梅香祝福三款方案與企業送禮階梯價格，提供禮盒資訊與企業合作洽詢。",
+const seoTitle = "2027 春節送禮推薦｜歲和日本清酒禮盒｜信億尉貿易";
+const seoDescription = "2027 羊年新春清酒禮盒，精選日本月之井酒造店酒款，三種雙瓶搭配 NT$2,880 起。適合過年送禮、商務贈禮及企業送禮，提供混搭與階梯式採購優惠。";
+const shareTitle = "歲和｜2027 新春清酒禮盒";
+const shareDescription = "來自日本月之井酒造店的三種精選酒款搭配，為春節、商務與企業送禮傳遞雅緻心意。";
+const shareImage = "/images/gifts/suiwa-2027-og.jpg";
+const baseMetadata = createSeoMetadata({
+  title: seoTitle,
+  description: seoDescription,
   path: "/gifts",
-  image: "/images/Logo.jpg",
-  imageAlt: "信億尉貿易有限公司標誌"
+  image: shareImage,
+  imageAlt: "歲和2027新春清酒雙瓶禮盒與酒類警語"
 });
+
+// The shared cookie-based URL keeps Traditional Chinese as its primary index/share version.
+export const metadata: Metadata = {
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    type: "website",
+    title: shareTitle,
+    description: shareDescription,
+    images: [{ url: absoluteUrl(shareImage), width: 1200, height: 630, type: "image/jpeg", alt: "歲和2027新春清酒雙瓶禮盒與酒類警語" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [absoluteUrl(shareImage)]
+  }
+};
 
 const gifts = [
   { id: "A", name: "月雅雙酌", total: 5780, price: 5480, saving: 300, occasion: "適合高端商務贈禮與重要客戶。", bottles: [
@@ -72,8 +96,20 @@ export default async function GiftsPage() {
   const t = await getTranslations("gifts");
   const locale = await getLocale();
   const faqs = t.raw("faqs") as [string, GiftFaqAnswer][];
-  return <div className={styles.page} lang={locale === "ja" ? "ja" : "zh-Hant-TW"}>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "歲和｜2027 新春清酒禮盒", url: absoluteUrl("/gifts"), description: "三款新春日本酒禮盒與企業送禮方案。", inLanguage: "zh-Hant-TW" }} />
+  return <div className={styles.page} lang={locale === "ja" ? "ja-JP" : "zh-Hant-TW"}>
+    <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": absoluteUrl("/gifts#collection"),
+      name: locale === "ja" ? "歲和｜2027 新春日本酒ギフト" : shareTitle,
+      description: locale === "ja"
+        ? "日本・月の井酒造店のお酒を組み合わせた三種類の二本入り新春ギフト。NT$2,880から。新春の贈りものや法人ギフト向けに、セットの組み合わせと数量に応じた価格をご紹介しています。"
+        : seoDescription,
+      url: absoluteUrl("/gifts"),
+      inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW",
+      isPartOf: { "@id": absoluteUrl("/#website") },
+      publisher: { "@id": absoluteUrl("/#organization") }
+    }} />
     <section className={stage.hero} aria-labelledby="gifts-title">
       <picture className={stage.heroArtwork}>
         <source media="(max-width: 599px)" srcSet="/images/gifts/suiwa-v7/hero-v7-mobile.webp" width="1080" height="1770" />

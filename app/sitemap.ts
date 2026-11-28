@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/news"
   ].map((path) => ({
     url: `${base}${path}`,
+    // Actual gifts copy/SEO revision; never use the build date for lastmod.
+    ...(path === "/gifts" ? { lastModified: "2026-11-28" } : {}),
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.6
   }));
