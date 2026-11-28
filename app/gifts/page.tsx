@@ -160,7 +160,7 @@ export default async function GiftsPage() {
           <p className={stage.included}><GiftIcon />{t("included")}</p>
         </div>
       </article>)}</div>
-      <p className={styles.storage}>{t("storage")} {t("storageRequired")} <Link href="/products">{t("productLink")} ›</Link></p>
+      <p className={styles.storage}>{t("storage")} <Link href="/products">{t("productLink")} ›</Link></p>
     </section>
 
     <section className={styles.enterprise} aria-labelledby="enterprise-title"><div className={`${styles.container} ${styles.section} ${styles.enterpriseGrid}`}>
