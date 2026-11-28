@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
+import { localizeSeo } from "@/lib/seo-locales";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/Section";
 import { BrandImageCarousel } from "@/components/BrandImageCarousel";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { TsukinoiStory } from "@/components/TsukinoiStory";
@@ -55,11 +57,11 @@ const brandSeo = {
   }
 } as const;
 
-export function generateMetadata({
+export async function generateMetadata({
   params
 }: {
   params: { slug: string };
-}): Metadata {
+}): Promise<Metadata> {
   if (!getPublishedBrand(params.slug)) notFound();
 
   const seo = brandSeo[params.slug as keyof typeof brandSeo];
@@ -73,7 +75,7 @@ export function generateMetadata({
   }
 
   return createSeoMetadata({
-    ...seo,
+    ...(await localizeSeo(await getLocale(), params.slug, seo)),
     path: `/brand/${params.slug}`
   });
 }
@@ -86,7 +88,10 @@ export default async function BrandDetailPage({
   if (!getPublishedBrand(params.slug)) notFound();
 
   const t = await getTranslations();
-  const seo = brandSeo[params.slug as keyof typeof brandSeo];
+  const locale = await getLocale();
+  const originalSeo = brandSeo[params.slug as keyof typeof brandSeo];
+  if (!originalSeo) notFound();
+  const seo = await localizeSeo(locale, params.slug, originalSeo);
 
   if (!seo) notFound();
 
@@ -99,7 +104,7 @@ export default async function BrandDetailPage({
       description: seo.description,
       url: pageUrl,
       primaryImageOfPage: absoluteUrl(seo.image),
-      inLanguage: "zh-Hant-TW"
+      inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW"
     },
     {
       "@context": "https://schema.org",
@@ -108,13 +113,13 @@ export default async function BrandDetailPage({
         {
           "@type": "ListItem",
           position: 1,
-          name: "首頁",
+          name: t("nav.home"),
           item: `${siteBaseUrl}/`
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "品牌介紹",
+          name: t("nav.brand"),
           item: absoluteUrl("/brand")
         },
         {
@@ -136,8 +141,14 @@ export default async function BrandDetailPage({
           intro={t("brandIntro.intro")}
           sections={t.raw("brandIntro.sections") as BrandSection[]}
         >
+        <p className="text-sm text-textMuted leading-relaxed">
+          <Link href="/products" className="text-oceanBrown hover:underline">
+            {locale === "ja" ? "台湾で取り扱う月の井の酒を見る" : "認識台灣正式引進的月之井酒款"}
+          </Link>
+        </p>
         <RelatedReading
-          title="月之井酒造與日本酒知識"
+          title={locale === "ja" ? "月の井と日本酒について（中国語・繁体字）" : "月之井酒造與日本酒知識"}
+          contentLang="zh-Hant-TW"
           items={[
             {
               title: "月之井酒造店｜來自日本茨城大洗的百年酒藏",

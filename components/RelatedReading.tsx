@@ -7,10 +7,12 @@ export type RelatedReadingItem = {
 
 export function RelatedReading({
   items,
+  contentLang,
   title = "延伸閱讀"
 }: {
   items: RelatedReadingItem[];
   title?: string;
+  contentLang?: string;
 }) {
   return (
     <aside className="mt-10 border-t border-oceanBrown/20 pt-6">
@@ -20,6 +22,7 @@ export function RelatedReading({
           <li key={item.href}>
             <Link
               href={item.href}
+              lang={contentLang}
               className="text-oceanBrown hover:underline"
             >
               {item.title}

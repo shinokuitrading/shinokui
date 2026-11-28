@@ -20,6 +20,7 @@ export type NewsMeta = {
     | { type: "image"; src: string; position?: string; fit?: "cover" | "contain" }
     | { type: "products"; products: Array<{ slug: string; image: string }> };
   dateModified?: string;
+  contentLocale: Locale;
 };
 
 async function resolveNewsPath(slug: string, locale: Locale) {
@@ -124,7 +125,8 @@ export async function getAllNews(
             fit: thumbnail.fit === "contain" ? "contain" as const : "cover" as const
           }
         : undefined,
-      dateModified
+      dateModified,
+      contentLocale: resolved.localized ? ("ja" as const) : defaultLocale
     };
 
     posts.push(meta);
@@ -183,7 +185,8 @@ export async function getNewsBySlug(
       image: (data as any).image,
       dateModified: dateModified || undefined,
       layout,
-      showUpdated: data.showUpdated === true
+      showUpdated: data.showUpdated === true,
+      contentLocale: resolved.localized ? ("ja" as const) : defaultLocale
     },
     content: mdx.content
   };

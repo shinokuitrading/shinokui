@@ -1,3 +1,4 @@
+import { localizeSeo } from "@/lib/seo-locales";
 import { Section } from "@/components/Section";
 import { getAllNews } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
@@ -7,11 +8,15 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, createSeoMetadata, newsSeo } from "@/lib/seo";
 
-export const metadata: Metadata = createSeoMetadata(newsSeo);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return createSeoMetadata(await localizeSeo(await getLocale(), "news", newsSeo));
+}
 
 export default async function NewsPage() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations();
+  const seo = await localizeSeo(locale, "news", newsSeo);
   const news = await getAllNews(locale);
 
   return (
@@ -20,10 +25,10 @@ export default async function NewsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: newsSeo.title,
-          description: newsSeo.description,
+          name: seo.title,
+          description: seo.description,
           url: absoluteUrl(newsSeo.path),
-          inLanguage: "zh-Hant-TW",
+          inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW",
           mainEntity: {
             "@type": "ItemList",
             itemListElement: news.map((item, index) => ({

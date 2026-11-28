@@ -98,6 +98,7 @@ type SeoMetadataInput = {
   publishedTime?: string;
   modifiedTime?: string;
   noIndex?: boolean;
+  locale?: string;
 };
 
 export function absoluteUrl(path: string): string {
@@ -113,7 +114,8 @@ export function createSeoMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
-  noIndex = false
+  noIndex = false,
+  locale = "zh-TW"
 }: SeoMetadataInput): Metadata {
   const canonical = absoluteUrl(path);
   const imageUrl = absoluteUrl(image);
@@ -139,7 +141,7 @@ export function createSeoMetadata({
       url: canonical,
       type,
       siteName,
-      locale: "zh_TW",
+      locale: locale === "ja" ? "ja_JP" : "zh_TW",
       images: [{ url: imageUrl, alt: imageAlt }],
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {})

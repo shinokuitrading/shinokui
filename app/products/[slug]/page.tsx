@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { localizeSeo } from "@/lib/seo-locales";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/Section";
 import { ManufacturerProductDetails } from "@/components/ManufacturerProductDetails";
@@ -83,7 +84,7 @@ export function generateStaticParams() {
   return getAllProducts().map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProductBySlug(params.slug);
   const seo = getProductSeo(params.slug);
 
@@ -96,9 +97,11 @@ export function generateMetadata({ params }: Props): Metadata {
     });
   }
 
+  const localizedSeo = await localizeSeo(await getLocale(), product.slug, seo);
   return createSeoMetadata({
-    title: seo.title,
-    description: seo.description,
+    title: localizedSeo.title,
+    description: localizedSeo.description,
+    locale: localizedSeo.locale,
     path: `/products/${product.slug}`,
     image: product.image,
     imageAlt: seo.imageAlt
@@ -115,6 +118,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const seo = getProductSeo(product.slug);
   if (!seo) return notFound();
 
+  const localizedSeo = await localizeSeo(locale, product.slug, seo);
   const primaryName = locale === "ja" ? product.name_jp : product.name_zh;
   const secondaryName = locale === "ja" ? product.name_zh : product.name_jp;
   const categoryLabel =
@@ -192,10 +196,10 @@ export default async function ProductDetailPage({ params }: Props) {
             "@context": "https://schema.org",
             "@type": "Product",
             "@id": `${productUrl}#product`,
-            name: seo.h1,
+            name: locale === "ja" ? product.name_jp : seo.h1,
             alternateName: seo.alternateNames,
             image: [absoluteUrl(product.image)],
-            description: seo.description,
+            description: localizedSeo.description,
             brand: { "@type": "Brand", name: brandName },
             category,
             url: productUrl,
@@ -208,19 +212,19 @@ export default async function ProductDetailPage({ params }: Props) {
               {
                 "@type": "ListItem",
                 position: 1,
-                name: "首頁",
+                name: t("nav.home"),
                 item: `${siteBaseUrl}/`
               },
               {
                 "@type": "ListItem",
                 position: 2,
-                name: "月之井清酒產品",
+                name: locale === "ja" ? t("nav.products") : "月之井清酒產品",
                 item: absoluteUrl(productsSeo.path)
               },
               {
                 "@type": "ListItem",
                 position: 3,
-                name: seo.h1,
+                name: locale === "ja" ? product.name_jp : seo.h1,
                 item: productUrl
               }
             ]
@@ -325,7 +329,11 @@ export default async function ProductDetailPage({ params }: Props) {
 
         </div>
       </div>
-      <RelatedReading items={relatedArticlesByProduct[product.slug]} />
+      <RelatedReading
+        items={relatedArticlesByProduct[product.slug]}
+        contentLang="zh-Hant-TW"
+        title={locale === "ja" ? "関連記事（中国語・繁体字）" : "延伸閱讀"}
+      />
       </Section>
     </>
   );

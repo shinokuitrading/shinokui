@@ -6,17 +6,19 @@ import styles from "./ArticleGuide.module.css";
 
 export function ArticleGuide({
   title,
+  lang,
   date,
   dateModified,
   children
 }: {
   title: string;
+  lang?: string;
   date: string;
   dateModified?: string;
   children: ReactNode;
 }) {
   return (
-    <article className={styles.guide}>
+    <article className={styles.guide} lang={lang}>
       <header className={styles.header}>
         <h1 className="font-serif">{title}</h1>
         {dateModified ? (

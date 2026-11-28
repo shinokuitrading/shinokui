@@ -1,3 +1,4 @@
+import { localizeSeo } from "@/lib/seo-locales";
 import Image from "next/image";
 import { Section } from "@/components/Section";
 import { OceanDivider } from "@/components/OceanDivider";
@@ -6,11 +7,15 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, aboutSeo, createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = createSeoMetadata(aboutSeo);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return createSeoMetadata(await localizeSeo(await getLocale(), "about", aboutSeo));
+}
 
 export default async function AboutPage() {
   const locale = await getLocale();
   const t = await getTranslations();
+  const seo = await localizeSeo(locale, "about", aboutSeo);
   const stanceItems = t.raw("about.stanceItems") as string[];
 
   return (
@@ -19,10 +24,10 @@ export default async function AboutPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: aboutSeo.title,
-          description: aboutSeo.description,
+          name: seo.title,
+          description: seo.description,
           url: absoluteUrl(aboutSeo.path),
-          inLanguage: "zh-Hant-TW"
+          inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW"
         }}
       />
       <div

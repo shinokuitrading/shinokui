@@ -1,3 +1,4 @@
+import { localizeSeo } from "@/lib/seo-locales";
 import { Section } from "@/components/Section";
 import { getAllProducts, getCategories } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
@@ -8,7 +9,10 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, createSeoMetadata, productsSeo } from "@/lib/seo";
 
-export const metadata: Metadata = createSeoMetadata(productsSeo);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return createSeoMetadata(await localizeSeo(await getLocale(), "products", productsSeo));
+}
 
 export default async function ProductsPage({
   searchParams
@@ -17,6 +21,7 @@ export default async function ProductsPage({
 }) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations();
+  const seo = await localizeSeo(locale, "products", productsSeo);
   const all = getAllProducts();
   const categories = getCategories();
   const category = searchParams.category || "all";
@@ -36,17 +41,17 @@ export default async function ProductsPage({
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: productsSeo.title,
-          description: productsSeo.description,
+          name: seo.title,
+          description: seo.description,
           url: absoluteUrl(productsSeo.path),
-          inLanguage: "zh-Hant-TW",
+          inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW",
           mainEntity: {
             "@type": "ItemList",
             itemListElement: all.map((product, index) => ({
               "@type": "ListItem",
               position: index + 1,
               url: absoluteUrl(`/products/${product.slug}`),
-              name: product.name_zh
+              name: locale === "ja" ? product.name_jp : product.name_zh
             }))
           }
         }}

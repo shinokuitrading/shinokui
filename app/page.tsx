@@ -1,3 +1,4 @@
+import { localizeSeo } from "@/lib/seo-locales";
 import { HomeGiftCampaign } from "@/components/HomeGiftCampaign";
 import { AlcoholWarning } from "@/components/AlcoholWarning";
 import Image from "next/image";
@@ -24,7 +25,10 @@ import {
 } from "@/lib/seo";
 import site from "@/data/site.json";
 
-export const metadata: Metadata = createSeoMetadata(homeSeo);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return createSeoMetadata(await localizeSeo(await getLocale(), "home", homeSeo));
+}
 
 export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
@@ -60,7 +64,7 @@ export default async function HomePage() {
             name: organizationName,
             alternateName: organizationAlternateName,
             publisher: { "@id": `${siteBaseUrl}/#organization` },
-            inLanguage: "zh-Hant-TW"
+            inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW"
           }
         ]}
       />

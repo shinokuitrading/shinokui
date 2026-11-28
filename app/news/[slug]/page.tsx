@@ -25,7 +25,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
-    const { meta } = await getNewsBySlug(params.slug);
+    const locale = (await getLocale()) as Locale;
+    const { meta } = await getNewsBySlug(params.slug, locale);
     return createSeoMetadata({
       title: meta.seoTitle ?? `${meta.title}｜信億尉貿易`,
       description: meta.excerpt,
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       imageAlt: meta.title,
       type: "article",
       publishedTime: meta.date || undefined,
-      modifiedTime: meta.dateModified
+      modifiedTime: meta.dateModified,
+      locale: meta.contentLocale
     });
   } catch {
     return createSeoMetadata({
@@ -64,6 +66,7 @@ export default async function NewsDetailPage({
               "@context": "https://schema.org",
               "@type": "NewsArticle",
               headline: meta.seoTitle ?? meta.title,
+              inLanguage: meta.contentLocale === "ja" ? "ja-JP" : "zh-Hant-TW",
               description: meta.excerpt,
               image: [absoluteUrl(meta.image ?? defaultOgImage)],
               ...(meta.date ? { datePublished: meta.date } : {}),
@@ -96,13 +99,13 @@ export default async function NewsDetailPage({
                 {
                   "@type": "ListItem",
                   position: 1,
-                  name: "首頁",
+                  name: meta.contentLocale === "ja" ? "ホーム" : "首頁",
                   item: `${siteBaseUrl}/`
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: "最新消息",
+                  name: meta.contentLocale === "ja" ? "お知らせ" : "最新消息",
                   item: absoluteUrl("/news")
                 },
                 {
@@ -117,6 +120,7 @@ export default async function NewsDetailPage({
         />
         {meta.layout === "guide" ? (
           <ArticleGuide
+            lang={meta.contentLocale === "ja" ? "ja-JP" : "zh-Hant-TW"}
             title={meta.title}
             date={meta.date}
             dateModified={meta.showUpdated ? meta.dateModified : undefined}
@@ -124,7 +128,7 @@ export default async function NewsDetailPage({
             {content}
           </ArticleGuide>
         ) : (
-          <Section>
+          <Section lang={meta.contentLocale === "ja" ? "ja-JP" : "zh-Hant-TW"}>
             <p className="text-xs text-textMuted mb-1">
               {meta.date}
             </p>

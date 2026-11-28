@@ -1,25 +1,31 @@
+import { localizeSeo } from "@/lib/seo-locales";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, createSeoMetadata } from "@/lib/seo";
 import { getPublishedBrands } from "@/data/brands";
 
 const brandPageSeo = {
-  title: "品牌介紹｜月之井酒造店與日本精選品牌｜信億尉貿易",
+  title: "品牌介紹｜月之井酒造店｜信億尉貿易",
   description:
-    "認識信億尉貿易合作品牌，包括創業於1865年的日本茨城縣大洗町月の井酒造店，以及日本精選農產品牌內容。",
+    "認識信億尉貿易正式引進的日本品牌，包括創業於1865年的茨城縣大洗町月之井酒造店，了解其品牌故事、釀造理念與酒款特色。",
   path: "/brand",
   image: "/images/tsukinoi_logo.jpeg",
   imageAlt: "月の井酒造店品牌標誌"
 } as const;
 
-export const metadata: Metadata = createSeoMetadata(brandPageSeo);
+
+export async function generateMetadata(): Promise<Metadata> {
+  return createSeoMetadata(await localizeSeo(await getLocale(), "brand", brandPageSeo));
+}
 
 export default async function BrandPage() {
   const t = await getTranslations();
+  const locale = await getLocale();
+  const seo = await localizeSeo(locale, "brand", brandPageSeo);
 
   const brands = getPublishedBrands().map((brand) => ({
     ...brand,
@@ -33,10 +39,10 @@ export default async function BrandPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: brandPageSeo.title,
-          description: brandPageSeo.description,
+          name: seo.title,
+          description: seo.description,
           url: absoluteUrl(brandPageSeo.path),
-          inLanguage: "zh-Hant-TW"
+          inLanguage: locale === "ja" ? "ja-JP" : "zh-Hant-TW"
         }}
       />
       <Section>
@@ -44,6 +50,9 @@ export default async function BrandPage() {
         <h1 className="text-xl font-serif text-textDark mb-2">
           {t("brandIntro.title")}
         </h1>
+        <p className="max-w-2xl text-sm text-textMuted leading-relaxed">
+          {seo.description}
+        </p>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {brands.map((brand) => (

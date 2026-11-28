@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getLocale } from "next-intl/server";
 import type { NewsMeta } from "@/lib/news";
 import styles from "./NewsCard.module.css";
 
@@ -8,9 +9,10 @@ type Props = {
   labelReadMore: string;
 };
 
-export function NewsCard({ item, labelReadMore }: Props) {
+export async function NewsCard({ item, labelReadMore }: Props) {
+  const locale = await getLocale();
   return (
-    <article className={styles.card}>
+    <article className={styles.card} lang={item.contentLocale === "ja" ? "ja-JP" : "zh-Hant-TW"}>
       <Link href={`/news/${item.slug}`} className={styles.link} aria-label={item.title}>
         <div
           className={styles.media}
@@ -48,7 +50,7 @@ export function NewsCard({ item, labelReadMore }: Props) {
           <time className={styles.date} dateTime={item.date || undefined}>{item.date}</time>
           <h3 className={styles.title}>{item.title}</h3>
           <p className={styles.excerpt}>{item.excerpt}</p>
-          <span className={styles.readMore}>{labelReadMore} <span aria-hidden="true">→</span></span>
+          <span className={styles.readMore} lang={locale === "ja" ? "ja-JP" : "zh-Hant-TW"}>{labelReadMore} <span aria-hidden="true">→</span></span>
         </div>
       </Link>
     </article>
